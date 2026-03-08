@@ -1,0 +1,210 @@
+[
+  {
+    "path": "/home/index",
+    "name": "home",
+    "component": "/home/index",
+    "meta": {
+      "icon": "HomeFilled",
+      "title": "首页",
+      "isLink": "",
+      "isHide": false,
+      "isFull": false,
+      "isAffix": true,
+      "isKeepAlive": true
+    }
+  },
+  {
+    "path": "/user",
+    "name": "user",
+    "redirect": "/user/list",
+    "meta": {
+      "icon": "User",
+      "title": "用户管理",
+      "isLink": "",
+      "isHide": false,
+      "isFull": false,
+      "isAffix": false,
+      "isKeepAlive": true
+    },
+    "children": [
+      {
+        "path": "/user/list",
+        "name": "userList",
+        "component": "/user/list",
+        "meta": {
+          "icon": "Menu",
+          "title": "用户列表",
+          "isLink": "",
+          "isHide": false,
+          "isFull": false,
+          "isAffix": false,
+          "isKeepAlive": true
+        }
+      }
+    ]
+  },
+  {
+    "path": "/category",
+    "name": "category",
+    "redirect": "/category/list",
+    "meta": {
+      "icon": "Grid",
+      "title": "分类管理",
+      "isLink": "",
+      "isHide": false,
+      "isFull": false,
+      "isAffix": false,
+      "isKeepAlive": true
+    },
+    "children": [
+      {
+        "path": "/category/list",
+        "name": "categoryList",
+        "component": "/category/list",
+        "meta": {
+          "icon": "Menu",
+          "title": "分类列表",
+          "isLink": "",
+          "isHide": false,
+          "isFull": false,
+          "isAffix": false,
+          "isKeepAlive": true
+        }
+      }
+    ]
+  },
+  {
+    "path": "/item",
+    "name": "item",
+    "redirect": "/item/list",
+    "meta": {
+      "icon": "ShoppingBag",
+      "title": "物品管理",
+      "isLink": "",
+      "isHide": false,
+      "isFull": false,
+      "isAffix": false,
+      "isKeepAlive": true
+    },
+    "children": [
+      {
+        "path": "/item/list",
+        "name": "itemList",
+        "component": "/item/list",
+        "meta": {
+          "icon": "Menu",
+          "title": "物品列表",
+          "isLink": "",
+          "isHide": false,
+          "isFull": false,
+          "isAffix": false,
+          "isKeepAlive": true
+        }
+      },
+      {
+        "path": "/item/audit",
+        "name": "itemAudit",
+        "component": "/item/audit",
+        "meta": {
+          "icon": "Checked",
+          "title": "物品审核",
+          "isLink": "",
+          "isHide": false,
+          "isFull": false,
+          "isAffix": false,
+          "isKeepAlive": true
+        }
+      }
+    ]
+  },
+  {
+    "path": "/order",
+    "name": "order",
+    "redirect": "/order/list",
+    "meta": {
+      "icon": "List",
+      "title": "订单管理",
+      "isLink": "",
+      "isHide": false,
+      "isFull": false,
+      "isAffix": false,
+      "isKeepAlive": true
+    },
+    "children": [
+      {
+        "path": "/order/list",
+        "name": "orderList",
+        "component": "/order/list",
+        "meta": {
+          "icon": "Menu",
+          "title": "订单列表",
+          "isLink": "",
+          "isHide": false,
+          "isFull": false,
+          "isAffix": false,
+          "isKeepAlive": true
+        }
+      }
+    ]
+  },
+  {
+    "path": "/review",
+    "name": "review",
+    "redirect": "/review/list",
+    "meta": {
+      "icon": "ChatDotRound",
+      "title": "评价管理",
+      "isLink": "",
+      "isHide": false,
+      "isFull": false,
+      "isAffix": false,
+      "isKeepAlive": true
+    },
+    "children": [
+      {
+        "path": "/review/list",
+        "name": "reviewList",
+        "component": "/review/list",
+        "meta": {
+          "icon": "Menu",
+          "title": "评价列表",
+          "isLink": "",
+          "isHide": false,
+          "isFull": false,
+          "isAffix": false,
+          "isKeepAlive": true
+        }
+      }
+    ]
+  },
+  {
+    "path": "/announcement",
+    "name": "announcement",
+    "redirect": "/announcement/list",
+    "meta": {
+      "icon": "Bell",
+      "title": "公告管理",
+      "isLink": "",
+      "isHide": false,
+      "isFull": false,
+      "isAffix": false,
+      "isKeepAlive": true
+    },
+    "children": [
+      {
+        "path": "/announcement/list",
+        "name": "announcementList",
+        "component": "/announcement/list",
+        "meta": {
+          "icon": "Menu",
+          "title": "公告列表",
+          "isLink": "",
+          "isHide": false,
+          "isFull": false,
+          "isAffix": false,
+          "isKeepAlive": true
+        }
+      }
+    ]
+  }
+]
