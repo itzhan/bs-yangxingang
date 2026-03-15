@@ -53,7 +53,7 @@ echo   管理端后台:  http://localhost:8848
 echo.
 echo   测试账号:
 echo     管理员: admin / 123456
-echo     用户:   student1 ~ student10 / 123456
+echo     用户:   student1 ~ student20 / 123456
 echo.
 echo   停止服务: 关闭对应窗口 或 运行 stop.bat
 echo ============================================

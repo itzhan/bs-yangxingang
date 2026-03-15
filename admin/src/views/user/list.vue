@@ -28,12 +28,12 @@
         <el-table-column prop="creditScore" label="信用评分" width="100" />
         <el-table-column prop="role" label="角色" width="80">
           <template #default="{ row }">
-            <el-tag :type="row.role === 1 ? 'danger' : 'primary'">{{ row.role === 1 ? '管理员' : '用户' }}</el-tag>
+            <el-tag :type="row.role === 1 ? 'danger' : 'primary'">{{ row.role === 1 ? "管理员" : "用户" }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="status" label="状态" width="80">
           <template #default="{ row }">
-            <el-tag :type="row.status === 1 ? 'success' : 'danger'">{{ row.status === 1 ? '正常' : '禁用' }}</el-tag>
+            <el-tag :type="row.status === 1 ? 'success' : 'danger'">{{ row.status === 1 ? "正常" : "禁用" }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="160" fixed="right">
@@ -49,11 +49,14 @@
         </el-table-column>
       </el-table>
       <el-pagination
-        v-model:current-page="page" v-model:page-size="size"
-        :total="total" :page-sizes="[10, 20, 50]"
+        v-model:current-page="page"
+        v-model:page-size="size"
+        :total="total"
+        :page-sizes="[10, 20, 50]"
         layout="total, sizes, prev, pager, next, jumper"
         style="margin-top: 16px; justify-content: flex-end"
-        @size-change="fetchData" @current-change="fetchData"
+        @size-change="fetchData"
+        @current-change="fetchData"
       />
     </el-card>
   </div>
@@ -75,13 +78,16 @@ const fetchData = async () => {
   loading.value = true;
   try {
     const { data } = await http.get<any>("/admin/users", {
-      page: page.value, size: size.value,
+      page: page.value,
+      size: size.value,
       keyword: searchForm.value.keyword || undefined,
       status: searchForm.value.status
     });
     tableData.value = data.records;
     total.value = data.total;
-  } finally { loading.value = false; }
+  } finally {
+    loading.value = false;
+  }
 };
 
 const toggleStatus = async (row: any, status: number) => {

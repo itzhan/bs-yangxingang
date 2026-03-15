@@ -28,12 +28,12 @@ export const useAuthStore = defineStore({
   actions: {
     // Get AuthButtonList
     async getAuthButtonList() {
-      const { data } = await getAuthButtonListApi();
-      this.authButtonList = data;
+      const res = await getAuthButtonListApi();
+      this.authButtonList = (res as any).data || res;
     },
     // Get AuthMenuList
     async getAuthMenuList() {
-      const { data } = await getAuthMenuListApi();
+      const data = await getAuthMenuListApi();
       this.authMenuList = data;
     },
     // Set RouteName

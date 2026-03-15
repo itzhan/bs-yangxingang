@@ -68,6 +68,13 @@ const login = (formEl: FormInstance | undefined) => {
     try {
       // 1.执行登录接口（明文密码，后端 BCrypt 比对）
       const { data } = await loginApi(loginForm);
+
+      // 检查是否为管理员
+      if (data.userInfo.role !== 1) {
+        ElNotification({ title: "登录失败", message: "该账号不是管理员，请使用管理员账号登录", type: "error", duration: 3000 });
+        return;
+      }
+
       userStore.setToken(data.token);
       userStore.setUserInfo({ name: data.userInfo.nickname || data.userInfo.username, ...data.userInfo });
 

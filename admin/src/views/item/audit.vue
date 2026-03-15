@@ -20,11 +20,14 @@
         </el-table-column>
       </el-table>
       <el-pagination
-        v-model:current-page="page" v-model:page-size="size"
-        :total="total" :page-sizes="[10, 20, 50]"
+        v-model:current-page="page"
+        v-model:page-size="size"
+        :total="total"
+        :page-sizes="[10, 20, 50]"
         layout="total, sizes, prev, pager, next, jumper"
         style="margin-top: 16px; justify-content: flex-end"
-        @size-change="fetchData" @current-change="fetchData"
+        @size-change="fetchData"
+        @current-change="fetchData"
       />
     </el-card>
   </div>
@@ -47,7 +50,9 @@ const fetchData = async () => {
     const { data } = await http.get<any>("/admin/items", { page: page.value, size: size.value, status: 0 });
     tableData.value = data.records;
     total.value = data.total;
-  } finally { loading.value = false; }
+  } finally {
+    loading.value = false;
+  }
 };
 
 const handleAudit = async (id: number, status: number) => {
@@ -57,7 +62,10 @@ const handleAudit = async (id: number, status: number) => {
 };
 
 const handleReject = async (id: number) => {
-  const { value } = await ElMessageBox.prompt("请输入拒绝原因", "审核不通过", { confirmButtonText: "确定", cancelButtonText: "取消" });
+  const { value } = await ElMessageBox.prompt("请输入拒绝原因", "审核不通过", {
+    confirmButtonText: "确定",
+    cancelButtonText: "取消"
+  });
   await http.put(`/admin/items/${id}/audit`, {}, { params: { status: 4, rejectReason: value } });
   ElMessage.success("已拒绝");
   fetchData();

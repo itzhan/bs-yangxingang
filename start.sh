@@ -21,11 +21,11 @@ echo -e "${GREEN}✓ Java / Node.js / pnpm 就绪${NC}"
 # 2. 检查 MySQL 数据库
 echo -e "\n${BLUE}[2/5] 检查数据库...${NC}"
 if command -v mysql >/dev/null 2>&1; then
-  DB_EXISTS=$(mysql -u root -proot -e "SHOW DATABASES LIKE 'graduate_secondhand';" 2>/dev/null | grep graduate_secondhand || true)
+  DB_EXISTS=$(mysql -u root -pab123168 -e "SHOW DATABASES LIKE 'graduate_secondhand';" 2>/dev/null | grep graduate_secondhand || true)
   if [ -z "$DB_EXISTS" ]; then
     echo -e "${YELLOW}⚠ 数据库不存在，正在导入...${NC}"
-    mysql -u root -proot --default-character-set=utf8mb4 < "$PROJECT_DIR/sql/init.sql"
-    mysql -u root -proot --default-character-set=utf8mb4 graduate_secondhand < "$PROJECT_DIR/sql/data.sql"
+    mysql -u root -pab123168 --default-character-set=utf8mb4 < "$PROJECT_DIR/sql/init.sql"
+    mysql -u root -pab123168 --default-character-set=utf8mb4 graduate_secondhand < "$PROJECT_DIR/sql/data.sql"
     echo -e "${GREEN}✓ 数据库导入完成${NC}"
   else
     echo -e "${GREEN}✓ 数据库已存在${NC}"
@@ -81,8 +81,13 @@ echo -e "  🔧 管理端后台:  ${BLUE}http://localhost:8848${NC}"
 echo -e ""
 echo -e "  测试账号:"
 echo -e "    管理员: admin / 123456"
-echo -e "    用户:   student1 ~ student10 / 123456"
+echo -e "    用户:   student1 ~ student20 / 123456"
 echo -e ""
 echo -e "  日志文件: logs/ 目录"
 echo -e "  停止服务: ./stop.sh"
+echo -e "  停止日志: Ctrl + C"
 echo -e "${GREEN}============================================${NC}"
+echo ""
+echo -e "${YELLOW}📋 实时日志输出 (Ctrl+C 停止查看日志，服务继续运行)${NC}"
+echo ""
+tail -f "$PROJECT_DIR/logs/backend.log" "$PROJECT_DIR/logs/frontend.log" "$PROJECT_DIR/logs/admin.log" 2>/dev/null

@@ -4,7 +4,7 @@
     <header class="nav-header">
       <div class="container nav-inner">
         <router-link to="/" class="logo">
-          <span class="logo-icon">♻</span>
+          <Recycle :size="26" :stroke-width="2" />
           <span class="logo-text">闲置循环</span>
         </router-link>
         <nav class="nav-links">
@@ -55,6 +55,7 @@
 <script setup lang="ts">
 import { useUserStore } from '../store/user'
 import { useRouter } from 'vue-router'
+import { Recycle } from 'lucide-vue-next'
 
 const userStore = useUserStore()
 const router = useRouter()
@@ -90,7 +91,7 @@ const handleLogout = () => {
   border-bottom: 2px solid transparent;
   transition: all 0.2s;
 }
-.nav-links a:hover, .nav-links a.router-link-active {
+.nav-links a:hover, .nav-links a.router-link-exact-active {
   color: var(--primary);
   border-bottom-color: var(--primary);
 }

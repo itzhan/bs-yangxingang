@@ -7,7 +7,8 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="fetchData">搜索</el-button>
-          <el-button @click="searchForm.keyword = ''; fetchData()">重置</el-button>
+          <!-- prettier-ignore -->
+          <el-button @click="searchForm.keyword = ''; fetchData();">重置</el-button>
           <el-button type="success" @click="openDialog()">新增公告</el-button>
         </el-form-item>
       </el-form>
@@ -28,7 +29,7 @@
         </el-table-column>
         <el-table-column label="状态" width="80">
           <template #default="{ row }">
-            <el-tag :type="row.status === 1 ? 'success' : 'info'">{{ row.status === 1 ? '已发布' : '草稿' }}</el-tag>
+            <el-tag :type="row.status === 1 ? 'success' : 'info'">{{ row.status === 1 ? "已发布" : "草稿" }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="createdAt" label="创建时间" width="170" />
@@ -44,11 +45,14 @@
         </el-table-column>
       </el-table>
       <el-pagination
-        v-model:current-page="page" v-model:page-size="size"
-        :total="total" :page-sizes="[10, 20, 50]"
+        v-model:current-page="page"
+        v-model:page-size="size"
+        :total="total"
+        :page-sizes="[10, 20, 50]"
         layout="total, sizes, prev, pager, next, jumper"
         style="margin-top: 16px; justify-content: flex-end"
-        @size-change="fetchData" @current-change="fetchData"
+        @size-change="fetchData"
+        @current-change="fetchData"
       />
     </el-card>
 
@@ -104,12 +108,15 @@ const fetchData = async () => {
   loading.value = true;
   try {
     const { data } = await http.get<any>("/admin/announcements", {
-      page: page.value, size: size.value,
+      page: page.value,
+      size: size.value,
       keyword: searchForm.value.keyword || undefined
     });
     tableData.value = data.records;
     total.value = data.total;
-  } finally { loading.value = false; }
+  } finally {
+    loading.value = false;
+  }
 };
 
 const openDialog = (row?: any) => {

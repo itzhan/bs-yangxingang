@@ -42,8 +42,12 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       port: viteEnv.VITE_PORT,
       open: viteEnv.VITE_OPEN,
       cors: true,
-      // Load proxy configuration from .env.development
-      proxy: createProxy(viteEnv.VITE_PROXY)
+      proxy: {
+        "/api": {
+          target: "http://localhost:8086",
+          changeOrigin: true
+        }
+      }
     },
     plugins: createVitePlugins(viteEnv),
     esbuild: {

@@ -12,7 +12,7 @@
       <a-row :gutter="16">
         <a-col :span="6" v-for="item in items" :key="item.item.id" style="margin-bottom:16px">
           <div class="item-card" @click="$router.push('/items/' + item.item.id)">
-            <img :src="item.coverImage || '/placeholder.svg'" class="card-img" />
+            <img :src="item.coverImage || DEFAULT_IMG" class="card-img" @error="onImgError" />
             <div class="card-body">
               <div class="card-title">{{ item.item.title }}</div>
               <div class="card-meta">
@@ -36,6 +36,8 @@ import { ref, onMounted } from 'vue'
 import api from '../api'
 
 const loading = ref(false)
+const DEFAULT_IMG = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop'
+const onImgError = (e: Event) => { (e.target as HTMLImageElement).src = DEFAULT_IMG }
 const items = ref<any[]>([])
 const page = ref(1)
 const total = ref(0)

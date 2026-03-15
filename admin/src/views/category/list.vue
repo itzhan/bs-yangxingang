@@ -61,7 +61,9 @@ const fetchData = async () => {
   try {
     const { data } = await http.get<any>("/categories");
     tableData.value = data;
-  } finally { loading.value = false; }
+  } finally {
+    loading.value = false;
+  }
 };
 
 const openDialog = (row?: any) => {

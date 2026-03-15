@@ -1,22 +1,21 @@
 <template>
   <div class="table-box">
     <div class="card table-search" style="margin-bottom: 16px">
-      <el-form :inline="true" :model="searchForm">
+      <el-tabs v-model="activeTab" @tab-click="handleTabChange" style="margin-bottom: 0">
+        <el-tab-pane label="全部" name="all" />
+        <el-tab-pane label="待审核" name="0" />
+        <el-tab-pane label="在售" name="1" />
+        <el-tab-pane label="已售出" name="2" />
+        <el-tab-pane label="已下架" name="3" />
+        <el-tab-pane label="审核不通过" name="4" />
+      </el-tabs>
+      <el-form :inline="true" :model="searchForm" style="margin-top: 12px">
         <el-form-item label="关键词">
           <el-input v-model="searchForm.keyword" placeholder="物品标题" clearable @keyup.enter="fetchData" />
         </el-form-item>
         <el-form-item label="分类">
           <el-select v-model="searchForm.categoryId" placeholder="全部" clearable>
             <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="全部" clearable>
-            <el-option label="待审核" :value="0" />
-            <el-option label="在售" :value="1" />
-            <el-option label="已售出" :value="2" />
-            <el-option label="已下架" :value="3" />
-            <el-option label="审核不通过" :value="4" />
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -53,11 +52,14 @@
         </el-table-column>
       </el-table>
       <el-pagination
-        v-model:current-page="page" v-model:page-size="size"
-        :total="total" :page-sizes="[10, 20, 50]"
+        v-model:current-page="page"
+        v-model:page-size="size"
+        :total="total"
+        :page-sizes="[10, 20, 50]"
         layout="total, sizes, prev, pager, next, jumper"
         style="margin-top: 16px; justify-content: flex-end"
-        @size-change="fetchData" @current-change="fetchData"
+        @size-change="fetchData"
+        @current-change="fetchData"
       />
     </el-card>
   </div>
@@ -74,23 +76,33 @@ const categories = ref<any[]>([]);
 const page = ref(1);
 const size = ref(10);
 const total = ref(0);
+const activeTab = ref("all");
 const searchForm = ref({ keyword: "", categoryId: undefined as number | undefined, status: undefined as number | undefined });
 
 const statusText = (s: number) => ["待审核", "在售", "已售出", "已下架", "审核不通过"][s] || "未知";
-const statusType = (s: number) => ["warning", "success", "info", "danger", "danger"][s] as any || "info";
+const statusType = (s: number) => (["warning", "success", "info", "danger", "danger"][s] as any) || "info";
+
+const handleTabChange = () => {
+  searchForm.value.status = activeTab.value === "all" ? undefined : Number(activeTab.value);
+  page.value = 1;
+  fetchData();
+};
 
 const fetchData = async () => {
   loading.value = true;
   try {
     const { data } = await http.get<any>("/admin/items", {
-      page: page.value, size: size.value,
+      page: page.value,
+      size: size.value,
       keyword: searchForm.value.keyword || undefined,
       categoryId: searchForm.value.categoryId,
       status: searchForm.value.status
     });
     tableData.value = data.records;
     total.value = data.total;
-  } finally { loading.value = false; }
+  } finally {
+    loading.value = false;
+  }
 };
 
 const fetchCategories = async () => {
@@ -105,7 +117,10 @@ const handleAudit = async (id: number, status: number) => {
 };
 
 const handleReject = async (id: number) => {
-  const { value } = await ElMessageBox.prompt("请输入拒绝原因", "审核不通过", { confirmButtonText: "确定", cancelButtonText: "取消" });
+  const { value } = await ElMessageBox.prompt("请输入拒绝原因", "审核不通过", {
+    confirmButtonText: "确定",
+    cancelButtonText: "取消"
+  });
   await http.put(`/admin/items/${id}/audit`, {}, { params: { status: 4, rejectReason: value } });
   ElMessage.success("已拒绝");
   fetchData();
@@ -118,9 +133,13 @@ const handleDelete = async (id: number) => {
 };
 
 const resetSearch = () => {
+  activeTab.value = "all";
   searchForm.value = { keyword: "", categoryId: undefined, status: undefined };
   fetchData();
 };
 
-onMounted(() => { fetchData(); fetchCategories(); });
+onMounted(() => {
+  fetchData();
+  fetchCategories();
+});
 </script>

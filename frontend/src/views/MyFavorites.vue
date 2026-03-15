@@ -5,7 +5,7 @@
       <a-row :gutter="16">
         <a-col :span="6" v-for="fav in favorites" :key="fav.id" style="margin-bottom:16px">
           <div class="item-card" @click="$router.push('/items/' + fav.itemId)">
-            <img :src="fav.coverImage || '/placeholder.svg'" class="card-img" />
+            <img :src="fav.coverImage || DEFAULT_IMG" class="card-img" @error="onImgError" />
             <div class="card-body">
               <div class="card-title">{{ fav.itemTitle || '物品' }}</div>
               <div class="card-meta">
@@ -30,6 +30,8 @@ import { Message } from '@arco-design/web-vue'
 import api from '../api'
 
 const loading = ref(false)
+const DEFAULT_IMG = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop'
+const onImgError = (e: Event) => { (e.target as HTMLImageElement).src = DEFAULT_IMG }
 const favorites = ref<any[]>([])
 const page = ref(1)
 const total = ref(0)
